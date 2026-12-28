@@ -1,0 +1,59 @@
+int minLights(int* lights, int lightsSize) {
+    int i;
+    int* checkList = malloc(sizeof(int)*lightsSize);
+    int checkList_tail = -1;
+    int ans = 0;
+    int touch_cnt = 0;
+    int now_light = -1;
+    int unlight_check = -1;
+
+    for (i=0; i<lightsSize; i++) {
+        //printf("now is %d:%d, ", i, lights[i]);
+        if (lights[i] > 0) {
+            //printf(">,");
+            if (lights[i] + i > now_light) {
+                now_light = lights[i] + i;
+                //printf("nowlight,%d",now_light);
+            }
+            while (checkList_tail != -1 && i - lights[i] <= checkList[checkList_tail]) {
+                checkList_tail--;
+                //printf("checkList_tail-,");
+            }
+        } else {
+            if (now_light < i) {
+                checkList[++checkList_tail] = i;
+            }
+        }
+    }
+
+    
+    for (i=0; i<checkList_tail; i++) {
+        //printf("%d,%d\n",checkList[i],checkList[i+1]);
+        
+        if (checkList[i] + 1 == checkList[i + 1]) {
+            touch_cnt++;
+            //printf("tt%d\n",touch_cnt);
+            if (touch_cnt == 2){
+                touch_cnt = -1;
+                ans++;
+                unlight_check = i + 1;
+                //printf("\nlight is on %d++\n",i);
+            }
+        } else {
+            touch_cnt = 0;
+            if (unlight_check != i) {
+                ans++;
+            }
+            //printf("++\n");
+        }
+        
+    }
+    //printf("checkList_tail:%d\nunlight_check:%d\n",checkList_tail,unlight_check);
+    if (checkList_tail == -1) {
+        return 0;
+    }
+    if (checkList_tail > unlight_check) {
+        ans++;
+    }
+    return ans;
+}
