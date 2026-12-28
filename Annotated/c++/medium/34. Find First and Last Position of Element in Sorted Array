@@ -1,0 +1,35 @@
+/*
+ * 解題思路：從左向右線性掃描，找到第一個等於 target 的位置後繼續記錄連續相等區間的最後位置；若沒有找到則保留 [-1,-1]。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(1)（回傳僅兩個索引）
+ * 分析補充：n 為元素數；雖然陣列有序，原程式並未使用二分搜尋。
+ */
+
+class Solution {
+public:
+    vector<int> searchRange(vector<int>& nums, int target) {
+        vector<int> ans;
+        int n = nums.size();
+        int i;
+        ans.push_back(-1);
+        ans.push_back(-1);
+
+        
+        for (i = 0; i < n; i++){
+            if (nums[i] < target)   continue;
+            else if (nums[i] == target){
+                ans[0] = i;
+                ans[1] = i;
+                break;
+            }
+        }
+
+        for (; i < n; i++){
+            if (nums[i] == target)   ans[1] = i;
+            else    break;
+        }
+        
+        return ans;
+    }
+};

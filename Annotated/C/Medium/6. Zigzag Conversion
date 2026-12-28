@@ -1,0 +1,62 @@
+/*
+ * 解題思路：依 Zigzag 的週期 2(r-1) 逐列收集字元。首末列以固定週期跳躍，中間列交替使用兩種間距，依列順序填入 ans 後再寫回 s。
+ *
+ * 時間複雜度：O(n+r)
+ * 空間複雜度：O(n)
+ * 分析補充：n 為字串長度，r 為 numRows；r=1 直接回傳。r 大於 n 仍會迭代空列；使用 VLA 並修改原字串。
+ */
+
+char * convert(char * s, int numRows){
+    if (numRows == 1)   return s;
+    int i = 0;
+    int j;
+    int size;
+    int index = 0;
+    int now;
+    while (*(s + i)){
+        i++;
+    }
+    size = i;
+    char ans[size];
+    i = 0;
+    now = i;
+    while (1){
+        if (now < size){
+            ans[index] = *(s + now);
+            index++;
+            now += 2 * (numRows-1);
+        }
+        else    break;
+    }
+    for (i=1; i<numRows - 1; i++){
+        now = i;
+        while (1){
+            if (now < size){
+                ans[index] = *(s + now);
+                index++;
+                now += 2 * (numRows - i - 1);
+            }
+            else    break;
+            if (now < size){
+                ans[index] = *(s + now);
+                index++;
+                now += 2 * i;
+            }
+            else    break;
+        }
+    }
+    now = i;
+    while (1){
+        if (now < size){
+            ans[index] = *(s + now);
+            index++;
+            now += 2 * (numRows-1);
+        }
+        else    break;
+    }
+    i = 0;
+    for (i=0; i<size; i++){
+        s[i] = ans[i];
+    }
+    return s;
+}

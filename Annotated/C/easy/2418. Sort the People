@@ -1,0 +1,51 @@
+/*
+ * 解題思路：以第一個高度作 pivot 實現降冪快速排序。交換 heights 時同步交換對應 names 指標，讓姓名與身高對應關係保持不變；分割後遞迴左右區段。
+ *
+ * 時間複雜度：平均 O(n log n)，最壞 O(n²)
+ * 空間複雜度：平均 O(log n)，最壞 O(n) 遞迴堆疊
+ * 分析補充：n 為人數；原地排序，依題意身高互異。
+ */
+
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+
+void exchange(char** names, int* heights, int a, int b){
+    int temp = heights[a];
+    char* temp2 = names[a];
+    heights[a] = heights[b];
+    names[a] = names[b];
+
+    heights[b] = temp;
+    names[b] = temp2;
+}
+
+void change(char** names, int* heights, int left, int right){
+    if (left >= right)  return;
+    int tempL = left + 1;
+    int tempR = right;
+    int key = heights[left];
+    while(1){
+        while(tempL <= right){
+            if (heights[tempL] < key)   break;
+            tempL++;
+        }
+        while(tempR > left){
+            if (heights[tempR] > key)   break;
+            tempR--;
+        }
+        if (tempL > tempR)  break;
+        exchange(names, heights, tempL, tempR);
+    }
+
+    exchange(names, heights, left, tempR);
+    change(names, heights, left, tempR - 1);
+    change(names, heights, tempR + 1, right);
+}
+
+char** sortPeople(char** names, int namesSize, int* heights, int heightsSize, int* returnSize) {
+    *returnSize = namesSize;
+    change(names, heights, 0, namesSize - 1);
+    int i;
+    return names;
+}

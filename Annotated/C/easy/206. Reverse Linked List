@@ -1,0 +1,33 @@
+/*
+ * 解題思路：逐一保存下一個節點，將目前節點的 next 指向已反轉的鏈首 ans，再更新鏈首；走完後連接最後一個節點並回傳新 head。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(1)
+ * 分析補充：n 為鏈長度；原地重接節點，不另外建立鏈。
+ */
+
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* reverseList(struct ListNode* head) {
+    if (!head)  return head;
+    struct ListNode* ans = 0;
+    //struct ListNode* end = head;
+    struct ListNode* temp;
+    while (head->next){
+        
+        //printf("%p, %d\n", head->next, head->val);
+        //head = head->next;      
+        temp = head;
+        head = head->next;
+        temp->next = ans;
+        ans = temp;
+    }
+    printf("%d\n", head->val);
+    head->next = ans;
+    return head;
+}

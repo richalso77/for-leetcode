@@ -1,0 +1,27 @@
+/*
+ * 解題思路：掃描字串，記錄目前區段中出現的 1 及其後的 0。當兩種數量相同時，把該區段的翻轉代價加入 ans 並重設計數；最後將未結算的 0 加入答案。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(1)
+ * 分析補充：n 為字串長度；以區段計數的貪婪思路決定翻轉 1 或 0。
+ */
+
+int minFlipsMonoIncr(char * s){
+    int index0 = 0, index1 = 0;
+    int ans = 0;
+    while (*s){
+        if ( (index1 != 0) && (*s == '0') ){
+            index0++;
+            if (index0 == index1){
+                ans += index0;
+                index0 = 0;
+                index1 = 0;
+            }
+        }
+        if (*s == '1'){
+            index1++;
+        }
+        s++;
+    }
+    return ans + index0;
+}

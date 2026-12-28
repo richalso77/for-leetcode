@@ -1,0 +1,38 @@
+/*
+ * 解題思路：book1 保存所有成功預訂，book2 保存已雙重預訂的交集。先檢查新區間是否碰到任何 book2，若碰到則會造成三重預訂而拒絕；否則逐一與 book1 求交集並記錄，再加入新預訂。
+ *
+ * 時間複雜度：book O(n) 最壞；n 次預訂合計 O(n²) 最壞
+ * 空間複雜度：O(n)（有效預訂不允許三重重疊）
+ * 分析補充：n 為歷史成功預訂數；合法狀態下各非空雙重交集內部互斥，數量由 O(n) 個端點限制，故 book2 為 O(n)，而非任意區間集合的 O(n²)。
+ */
+
+class MyCalendarTwo {
+    vector<pair<int,int>> book1;
+    vector<pair<int,int>> book2;
+public:
+    MyCalendarTwo() {
+        
+    }
+    
+    bool book(int start, int end) {
+        for (auto &[s, e] : book2){
+            if (start < e && end > s){
+                return false;
+            }
+        }
+
+        for (auto &[s, e] : book1){
+            if (start < e && end > s){
+                book2.push_back({max(s, start), min(e, end)});
+            }
+        }
+        book1.push_back({start, end});
+        return true;
+    }
+};
+
+/**
+ * Your MyCalendarTwo object will be instantiated and called as such:
+ * MyCalendarTwo* obj = new MyCalendarTwo();
+ * bool param_1 = obj->book(start,end);
+ */

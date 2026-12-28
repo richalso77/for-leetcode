@@ -1,0 +1,20 @@
+/*
+ * 解題思路：二分搜尋旋轉後的遞增陣列。若 nums[mid] 小於右端，最小值位於含 mid 的左半區；否則落在 mid 右側。逐步縮小直到兩端相等。
+ *
+ * 時間複雜度：O(log n)
+ * 空間複雜度：O(1)
+ * 分析補充：n 為元素數；依題意元素互異。
+ */
+
+class Solution {
+public:
+    int findMin(vector<int>& nums) {
+        int start = 0, end = nums.size() - 1;
+        while (start < end){
+            int mid = (start + end) / 2;
+            if (nums[mid] < nums[end])  end = mid;
+            else    start = mid + 1;
+        }
+        return nums[start];
+    }
+};

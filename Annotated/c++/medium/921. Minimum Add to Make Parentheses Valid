@@ -1,0 +1,27 @@
+/*
+ * 解題思路：用 l 保存尚待配對的左括號數。遇到右括號且有左括號就抵消，否則增加 ans 表示需要補一個左括號；掃描結束再補足剩餘左括號所需的右括號。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(1) 輔助（字串按值傳入另可能複製 O(n)）
+ * 分析補充：n 為字串長度；不使用堆疊。
+ */
+
+class Solution {
+public:
+    int minAddToMakeValid(string s) {
+        int l = 0, ans = 0;
+        for (char & c : s){
+            if (c == '('){
+                l++;
+            }
+            else if (l < 1){
+                ans++;
+            }
+            else{
+                l--;
+            }
+        }
+        ans += l;
+        return ans;
+    }
+};

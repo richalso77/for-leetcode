@@ -1,0 +1,24 @@
+/*
+ * 解題思路：先排序陣列，再掃描相鄰元素是否重複。利用 ans.back() 避免重複記錄相同數值，最後移除初始哨兵 -1。
+ *
+ * 時間複雜度：O(n log n)
+ * 空間複雜度：O(log n) 輔助（一般 std::sort）；輸出 O(d)
+ * 分析補充：n 為元素數，d 為重複值個數。原實作 O(n log n) 不符合題目要求的線性時間；原地排序會改動 nums。
+ */
+
+class Solution {
+public:
+    vector<int> findDuplicates(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
+        vector<int> ans;
+        ans.push_back(-1);
+        int n = nums.size();
+        for (int i = 0; i < n - 1; i++){
+            if ((nums[i] == nums[i + 1]) && (nums[i] != ans.back())){
+                ans.push_back(nums[i]);
+            }
+        }
+        ans.erase(ans.begin());
+        return ans;
+    }
+};

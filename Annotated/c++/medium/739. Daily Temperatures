@@ -1,0 +1,29 @@
+/*
+ * 解題思路：由右向左掃描，使用 deque 的前端當作單調堆疊。彈出不比當前溫度高的候選索引，留下的棧頂即最近較高溫日期，索引差就是等待天數，再將目前索引入棧。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(n)
+ * 分析補充：n 為天數；每個索引最多入棧、出棧一次（攤銷 O(n)）；另有 O(n) 回傳陣列。
+ */
+
+class Solution {
+public:
+    vector<int> dailyTemperatures(vector<int>& temperatures) {
+        deque<int> check;
+        vector<int> ans(temperatures.size(), 0);
+
+        for (int i = temperatures.size() - 1; i >= 0; i--){
+            while (check.size() && temperatures[i] >= temperatures[check.front()]){
+                check.pop_front();
+            }
+            if (check.size()){
+                ans[i] = check.front() - i;
+            }
+            else{
+                ans[i] = 0;
+            }
+            check.push_front(i);
+        }
+        return ans;
+    }
+};

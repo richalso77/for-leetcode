@@ -1,0 +1,43 @@
+/*
+ * 解題思路：由陣列末端開始，逐位加入 k 的最低位數，進位加回剩餘 k，並原地更新 num。若處理完 num 仍需更長結果，配置新陣列並把剩餘 k 放到前端，再複製 num。
+ *
+ * 時間複雜度：O(n+d)
+ * 空間複雜度：O(1) 輔助；必要時配置 O(n+d) 結果
+ * 分析補充：n 為陣列長度，d 為 k 的十進位位數；實際題目整數位數有上限（原程式最多檢查十位）。
+ */
+
+int* addToArrayForm(int* num, int numSize, int k, int* returnSize){
+    int d = 0;
+    int i;
+    *returnSize = numSize;
+    for (i = numSize - 1; i >= 0; i--){
+        if (!k){
+            break;
+        }
+        d = k % 10;
+        k /= 10;
+        num[i] = num[i] + d;
+        if (num[i] > 9){
+            num[i] -= 10;
+            k++;
+        }
+    }
+    if (i >= 0) return num;
+    int check = 1;
+    for (i=0; i<10; i++){
+        if (k < check)  break;
+        check *= 10;
+    }
+    *returnSize += i;
+    int * ans = malloc((*returnSize) * sizeof(int));
+    check = i;
+    for (i = check - 1; i >= 0; i--){
+        ans[i] = (k % 10);
+        k /= 10;
+    }
+    for (i = check; i<(*returnSize); i++){
+        ans[i] = num[i - check];
+    }
+    printf("return ans\n");
+    return ans;
+}

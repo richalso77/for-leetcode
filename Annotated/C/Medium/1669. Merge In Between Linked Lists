@@ -1,0 +1,41 @@
+/*
+ * 解題思路：走到 list1 的第 a-1 個節點，將 next 指向 list2；另保留原鏈指標走到第 b 個節點，再找到 list2 尾端並接回 list1 的 b+1 節點。
+ *
+ * 時間複雜度：O(b+m)（最壞 O(n+m)）
+ * 空間複雜度：O(1)
+ * 分析補充：n、m 為兩條鏈長度。被移除的節點未釋放；保留原實作。
+ */
+
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+
+
+struct ListNode* mergeInBetween(struct ListNode* list1, int a, int b, struct ListNode* list2){
+    struct ListNode* temp = list1;
+    struct ListNode* tempA;
+    int i;
+    for (i = 0; i < a - 1; i++){
+        printf("i=%d, %d\n", i, temp->val);
+        temp = temp->next;
+    }
+    printf("\n");
+
+    tempA = temp;
+    temp = temp->next;
+    tempA->next = list2;
+    i++;
+    for (; i < b; i++){
+        printf("i=%d, %d\n", i, temp->val);
+        temp = temp->next;
+    }
+    while (list2->next){
+        list2 = list2->next;
+    }
+    list2->next = temp->next;
+    return list1;
+}

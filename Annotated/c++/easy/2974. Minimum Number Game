@@ -1,0 +1,22 @@
+/*
+ * 解題思路：將數字升冪排序，每兩個相鄰元素就是當輪最小的兩個數，使用 XOR 交換兩者順序，直接形成遊戲輸出。
+ *
+ * 時間複雜度：O(n log n)
+ * 空間複雜度：O(log n) 輔助（一般 std::sort）；回傳 vector 副本 O(n)
+ * 分析補充：n 為陣列長度；依題意 n 為偶數。原地改寫 nums，return nums 會建立回傳副本。
+ */
+
+class Solution {
+public:
+    vector<int> numberGame(vector<int>& nums) {
+        std::sort(nums.begin(), nums.end());
+
+        for (int i = 0; i < nums.size(); i += 2){
+            nums[i] = nums[i] ^ nums[i + 1];
+            nums[i + 1] = nums[i] ^ nums[i + 1];
+            nums[i] = nums[i] ^ nums[i + 1];
+        }
+
+        return nums;
+    }
+};

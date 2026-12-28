@@ -1,0 +1,38 @@
+/*
+ * 解題思路：枚舉每個非空刪除區間 [i,j]。分別檢查留下的前綴與後綴是否嚴格遞增，再確認跨越刪除區間時兩端大小符合要求。符合即增加答案。
+ *
+ * 時間複雜度：O(n³)
+ * 空間複雜度：O(1)
+ * 分析補充：n 為陣列長度；O(n²) 個候選各最多掃描 O(n) 個元素。
+ */
+
+class Solution {
+public:
+    bool isSorted(vector<int>& nums, int start, int end){
+        for (int i = start + 1; i <= end;i++){
+            if (nums[i] <= nums[i - 1]) {
+                return false;
+            }
+        }
+        return true;
+    }
+    int incremovableSubarrayCount(vector<int>& nums) {
+        int n = nums.size();
+        if (n < 2)  return n;
+        int ans = 0;
+
+        for (int i = 0; i < n; i++){
+            for (int j = i; j < n; j++){
+                if(isSorted(nums, 0, i - 1) && isSorted(nums, j + 1, n - 1) )    {
+                    if (i == 0 || j == n - 1 || nums[i - 1] < nums[j + 1]){
+                        ans++;
+                    }  
+                    
+                }
+            }
+        }
+
+
+        return ans;
+    }
+};

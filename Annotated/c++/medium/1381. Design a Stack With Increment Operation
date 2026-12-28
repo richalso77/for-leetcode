@@ -1,0 +1,50 @@
+/*
+ * 解題思路：以 vector 作為堆疊並紀錄目前大小，容量滿時忽略 push、空堆疊 pop 回傳 -1；increment 直接走訪堆底前 min(k,current) 個元素逐一加值。
+ *
+ * 時間複雜度：push 平均攤銷 O(1)、最壞 O(s)；pop O(1)；increment O(min(k,s))
+ * 空間複雜度：O(M)
+ * 分析補充：M 為最大容量，s 為當前大小；vector 擴容時單次 push 可能需搬移既有元素。
+ */
+
+class CustomStack {
+    int size;
+    vector<int> vec;
+    int current;
+public:
+    CustomStack(int maxSize) {
+        current = 0;
+        size = maxSize;
+    }
+    
+    void push(int x) {
+        if (current != size){
+            current++;
+            vec.push_back(x);
+        }
+        
+    }
+    
+    int pop() {
+        if (current != 0){
+            int temp = vec[--current];
+            vec.pop_back();
+            return temp;
+        }
+        return -1;
+    }
+    
+    void increment(int k, int val) {
+        k = min(k, current);
+        for (int i = 0; i < k; i++){
+            vec[i] += val;
+        }
+    }
+};
+
+/**
+ * Your CustomStack object will be instantiated and called as such:
+ * CustomStack* obj = new CustomStack(maxSize);
+ * obj->push(x);
+ * int param_2 = obj->pop();
+ * obj->increment(k,val);
+ */

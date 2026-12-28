@@ -1,0 +1,18 @@
+/*
+ * 解題思路：先將 nums2 的 n 個元素複製到 nums1 預留的尾部，再直接排序合併後的整個 nums1。
+ *
+ * 時間複雜度：O((m+n) log(m+n))
+ * 空間複雜度：O(log(m+n))（一般 std::sort 遞迴堆疊）
+ * 分析補充：m、n 為兩陣列的有效元素數；此份實作不是利用原陣列已排序的線性合併。
+ */
+
+class Solution {
+public:
+    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
+        int total = m + n;
+        for (int i = 0; i < n; i++){
+            nums1[i + m] = nums2[i];
+        }
+        sort(nums1.begin(), nums1.end());
+    }
+};

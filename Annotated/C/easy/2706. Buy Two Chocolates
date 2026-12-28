@@ -1,0 +1,26 @@
+/*
+ * 解題思路：一次走訪價格，維護兩個最便宜的價格（b 為最小，a 為次小）；以兩者總價和 money 比較，買得起回傳餘額，否則保留原金額。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(1)
+ * 分析補充：n 為巧克力數；初始值 1000 依賴價格上限。
+ */
+
+int buyChoco(int* prices, int pricesSize, int money){
+    int a = 1000, b = 1000;
+    int temp;
+    for (int i=0;i<pricesSize;i++){
+        if (prices[i] < a){
+            a = prices[i];
+            if (a < b){
+                temp = a;
+                a = b;
+                b = temp;
+            }
+        }
+
+    }
+    a = a + b;
+    if (a > money)  return money;
+    return money - a;
+}

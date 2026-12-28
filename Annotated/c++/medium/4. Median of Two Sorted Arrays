@@ -1,0 +1,37 @@
+/*
+ * 解題思路：先把兩個輸入陣列全部複製到 merged，再排序。若長度為奇數取中間元素，偶數則取中間兩元素的平均。
+ *
+ * 時間複雜度：O((m+n) log(m+n))（針對意圖）
+ * 空間複雜度：O(m+n)
+ * 分析補充：m、n 為兩陣列長度；原始碼偶數分支有多餘的 w，會造成編譯錯誤，且此排序法不符合題目要求的 O(log(m+n)) 時間。複雜度針對排除該語法錯誤後的既有演算法。
+ */
+
+class Solution {
+public:
+    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
+        double ans = 0;
+        int m = nums1.size();
+        int n = nums2.size();
+        vector<int> merged;
+        for (int i = 0; i < m; i++){
+            merged.push_back(nums1[i]);
+        }
+        printf("%d",merged.size() );
+        for (int i = 0; i < n; i++){
+            merged.push_back(nums2[i]);
+        }
+        printf("%d",merged.size() );
+        sort(merged.begin(),merged.end());
+        printf("%d",merged.size() );
+        if (merged.size() % 2){
+            ans += merged[merged.size()/2];
+        }
+        else{
+            ans += merged[merged.size()/2];
+            ans += merged[merged.size()/2 - 1];w
+            ans /= 2;
+        }
+        
+        return ans;;
+    }
+};

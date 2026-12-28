@@ -1,0 +1,21 @@
+/*
+ * 解題思路：先排序 nums，讓相同數值彼此相鄰；再掃描相鄰元素，找到第一組相等即回傳該重複值。
+ *
+ * 時間複雜度：O(n log n)
+ * 空間複雜度：O(log n)（一般 std::sort 遞迴堆疊）
+ * 分析補充：n 為元素數；原碼修改輸入，與此題不得修改陣列的限制不符。迴圈最後一次可能讀 nums[n]，在題目保證有重複且前面已回傳時不會觸發。
+ */
+
+class Solution {
+public:
+    int findDuplicate(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
+        int n = nums.size();
+        for (int i = 0; i < n; i++){
+            if (nums[i] == nums[i + 1]){
+                return nums[i];
+            }
+        }
+        return 0;
+    }
+};

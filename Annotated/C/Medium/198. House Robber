@@ -1,0 +1,22 @@
+/*
+ * 解題思路：動態規劃：rob 表示目前一間房有偷，norob 表示目前一間沒偷。新 rob 只能由舊 norob 加上金額，新 norob 取兩種舊狀態較大值，最後回傳最大值。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(1)
+ * 分析補充：n 為房屋數；僅保留上一輪兩個狀態。
+ */
+
+int rob(int* nums, int numsSize) {
+    int rob = 0;
+    int norob = 0;
+    for (int i=0;i<numsSize;i++){
+        int newRob = norob + nums[i];
+        int newNorob;
+        if (rob > norob)    newNorob = rob;
+        else    newNorob = norob;
+        rob = newRob;
+        norob = newNorob;
+    }
+    if (rob > norob)    return rob;
+    return norob;
+}

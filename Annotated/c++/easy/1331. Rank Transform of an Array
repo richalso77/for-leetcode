@@ -1,0 +1,27 @@
+/*
+ * 解題思路：複製 arr 後排序，從最小值開始遍歷，使用 unordered_map 為每個不同的數分配連續排名；最後依照排名表原地改寫 arr 的每個元素。
+ *
+ * 時間複雜度：O(n log n) 預期（含排序）
+ * 空間複雜度：O(n)
+ * 分析補充：n 為陣列長度；雜湊查找為平均 O(1)，比較排序為 O(n log n)。
+ */
+
+class Solution {
+public:
+    vector<int> arrayRankTransform(vector<int>& arr) {
+        vector<int> sortedArray = arr;
+        std::sort(sortedArray.begin(), sortedArray.end());
+        unordered_map<int, int> rankMap;
+
+        int rank = 1;
+        for (int &n :sortedArray){
+            if (rankMap.find(n) == rankMap.end()) rankMap[n] = rank++;
+        }
+
+        int size = arr.size();
+        for (int i = 0; i < size; i++){
+            arr[i] = rankMap[arr[i]];
+        }
+        return arr;
+    }
+};

@@ -1,0 +1,23 @@
+/*
+ * 解題思路：先排序能力值，將最小與最大、次小與次大依序配對。以第一組總和為基準，若任一組總和不符回傳 -1；否則累加每組能力值乘積。
+ *
+ * 時間複雜度：O(n log n)
+ * 空間複雜度：O(log n)（一般 std::sort 遞迴堆疊）
+ * 分析補充：n 為玩家數；原地排序，不另配置配對表。
+ */
+
+class Solution {
+public:
+    long long dividePlayers(vector<int>& skill) {
+        int n = skill.size();
+        if (n % 2)  return -1;
+        std::sort(skill.begin(), skill.end());
+        long long sum = 0;
+        int check = skill[0] + skill[n - 1];
+        for (int i = 0; i < n / 2; i++){
+            if (skill[i] + skill[n - i - 1] != check)   return -1;
+            sum += skill[i] * skill[n - i - 1];
+        }
+        return sum;
+    }
+};

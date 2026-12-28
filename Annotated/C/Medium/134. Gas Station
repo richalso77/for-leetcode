@@ -1,0 +1,36 @@
+/*
+ * 解題思路：先將 gas 原地改成每站的淨油量 gas[i]-cost[i]。掃描路線，累積油量不足時更換候選起點；再檢查候選起點繞回前段是否仍有足夠油量。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(1)
+ * 分析補充：n 為加油站數；會修改 gas 陣列。
+ */
+
+int canCompleteCircuit(int* gas, int gasSize, int* cost, int costSize){
+    int i, j;
+    int temp = 0;
+    int index = 0;
+    for (i=0; i<gasSize; i++){
+        *(gas + i) -= *(cost + i);
+    }
+
+    for (i=0; i<gasSize; i++){
+        if (temp >= 0)
+            temp += gas[i];
+        else {
+            temp = gas[i];
+            index = i;
+        }
+    }
+    if (temp < 0)
+        return -1;
+    
+    for (i=0; i<index; i++){
+        if (temp >= 0)
+            temp += gas[i];
+        else return -1;
+    }
+    if (temp < 0)
+        return -1;
+    return index;
+}

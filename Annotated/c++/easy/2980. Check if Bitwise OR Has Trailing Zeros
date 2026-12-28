@@ -1,0 +1,20 @@
+/*
+ * 解題思路：尾端有至少一個二進位 0 等價於最低位元為 0，即偶數。OR 的最低位要為 0，參與數字都須是偶數；掃描並找到至少兩個偶數即可回傳 true。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(1)
+ * 分析補充：n 為陣列長度；找到兩個偶數可提早結束。
+ */
+
+class Solution {
+public:
+    bool hasTrailingZeros(vector<int>& nums) {
+        int check = 0;
+        for (const int &temp: nums){
+            if(temp % 2)    continue;
+            check++;
+            if (check == 2) return true;
+        }
+        return false;
+    }
+};

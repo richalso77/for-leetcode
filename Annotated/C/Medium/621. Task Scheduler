@@ -1,0 +1,33 @@
+/*
+ * 解題思路：統計各任務頻率，求最大出現次數 f 與同樣達到 f 的任務種類數 c。以最高頻任務建立冷卻區塊，所需時段至少為 (f-1)*(冷卻時間+1)+c，與任務總數取最大值。
+ *
+ * 時間複雜度：O(n+26)=O(n)
+ * 空間複雜度：O(26)=O(1)
+ * 分析補充：n 為任務數；字母種類固定 26。
+ */
+
+int leastInterval(char* tasks, int tasksSize, int n) {
+    int index[26] = {0};
+    for (int i = 0; i < tasksSize; i++){
+        index[tasks[i] - 'A']++;
+    }
+    int total = 0, max = 0, count = 0;
+    for (int i = 0; i < 26; i++){
+        total += index[i];
+        if (index[i] > max){
+            count = 1;
+            max = index[i];
+        }
+        else if (index[i] == max){
+            count++;
+        }
+
+    }
+    //printf("%d", total);
+    //printf("\n%d, %d, %d", count, (n + 1), (max - 1));
+    if ((count + (n + 1) * (max - 1)) >= total){
+        //printf("\nif\n");
+        return (count + (n + 1) * (max - 1));
+    }
+    return total;
+}

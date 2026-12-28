@@ -1,0 +1,40 @@
+/*
+ * 解題思路：配置一條反向複製的鏈結串列，再同步從原鏈與反向鏈起點比較節點值；若每個對應值相同，即為回文。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(n)
+ * 分析補充：n 為鏈長度；複製節點需 O(n) 空間且原程式未釋放。
+ */
+
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+bool isPalindrome(struct ListNode* head) {
+    struct ListNode* check = 0;
+    struct ListNode* start = head;
+    struct ListNode* temp;
+    while (head){
+        struct ListNode* temp1 = head->next;
+        temp = calloc(1, sizeof(struct ListNode));
+        temp->val = head->val;
+        temp->next = check;
+        check = temp;
+        head = temp1;
+    }
+    while (start){
+        if (start->val != check->val){
+            return 0;
+        }
+        else{
+            struct ListNode* temp1 = start->next;
+            start = temp1;
+            temp1 = check->next;
+            check = temp1;
+        }
+    }
+    return 1;
+}

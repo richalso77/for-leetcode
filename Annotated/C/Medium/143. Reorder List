@@ -1,0 +1,48 @@
+/*
+ * 解題思路：快慢指標尋找中點的同時，將前半段鏈結反轉。處理奇數長度的中間節點後，從中間往外交替取左右半段節點插入鏈首，形成 L0→Ln→L1→Ln-1 的順序。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(1)
+ * 分析補充：n 為節點數；原地重接指標。
+ */
+
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+void reorderList(struct ListNode* head) {
+    struct ListNode* fast = head;
+    struct ListNode* right = head;
+    struct ListNode* left = 0;
+
+    while (fast && fast->next){
+        struct ListNode* temp = right->next;
+        fast = fast->next->next;
+        right->next = left;
+        left = right;
+        right = temp;
+    }
+
+    head = 0;
+    if (fast){
+        struct ListNode* temp = right->next;
+        right->next = head;
+        head = right;
+        right = temp;
+    }
+    while (left){
+        struct ListNode* temp = right->next;
+        right->next = head;
+        head = right;
+        right = temp;
+
+        temp = left->next;
+        left->next = head;
+        head = left;
+        left = temp;
+    }
+    return;
+}

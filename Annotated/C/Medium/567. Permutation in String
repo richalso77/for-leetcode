@@ -1,0 +1,42 @@
+/*
+ * 解題思路：統計 s1 的 26 字母次數，在 s2 建立相同長度的滑動視窗。每次加入右側字元、刪除左側字元，再比較兩個頻率表，相同即回傳 true。
+ *
+ * 時間複雜度：O(m+26n)=O(m+n)
+ * 空間複雜度：O(26)=O(1)
+ * 分析補充：m、n 分別為 s1、s2 長度；原程式兩個 calloc 陣列未釋放。
+ */
+
+bool travel(int *a, int *b){
+    int i;
+    for (i=0; i<26; i++){
+        if (a[i] != b[i])
+            return 0;
+    }
+    return 1;
+}
+
+bool checkInclusion(char * s1, char * s2){
+    int *menu = calloc(26,sizeof(int));
+    int *menuTemp = calloc(26,sizeof(int));
+    int s1Size = 0;
+    int i;
+    while (*s1){
+        menu[(*s1) - 'a']++;
+        s1Size++;
+        s1++;
+    }
+    printf("%d", s1Size);
+    for (i=0; i<s1Size; i++){
+        if (!*(s2 + i)) return 0;
+        menuTemp[*(s2 + i) - 'a'] += 1;
+    }
+    if (travel(menu, menuTemp)) return 1;
+    while (*(s2 + i)){
+        menuTemp[*s2 - 'a']--;
+        menuTemp[*(s2 + i) - 'a']++;
+        if (travel(menu, menuTemp)) return 1;
+        s2++;
+    }
+
+    return 0;
+}

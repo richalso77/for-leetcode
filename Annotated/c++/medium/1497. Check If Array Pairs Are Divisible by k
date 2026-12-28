@@ -1,0 +1,27 @@
+/*
+ * 解題思路：把每個數正規化為 0 到 k-1 的餘數，嘗試從 check 配對互補餘數 k-temp，找到就扣除待配數量，否則記錄目前餘數。最後檢查非零非 k 的待配餘數是否全部消失。
+ *
+ * 時間複雜度：O(n) 平均
+ * 空間複雜度：O(min(n,k))
+ * 分析補充：n 為元素數，k 為模數；依題目 n 為偶數，若其他餘數完全配對，零餘數數量亦必為偶數。雜湊操作採平均時間。
+ */
+
+class Solution {
+public:
+    bool canArrange(vector<int>& arr, int k) {
+        unordered_map<int, int> check;
+        int n = arr.size();
+        for (int i = 0; i < n; i++){
+            int temp = ((arr[i] % k) + k) % k;
+            if (check.find(k - temp) == check.end()){
+                check.find(temp) == check.end() ? check[temp] = 1 : check[temp]++;
+            }
+            else{
+                check[k - temp] == 1 ? check.erase(k - temp) : check[k - temp]--;
+            }
+        }
+        check[0] = 1;
+        check[k] = 1;
+        return check.size() == 2 ? true : false;
+    }
+};

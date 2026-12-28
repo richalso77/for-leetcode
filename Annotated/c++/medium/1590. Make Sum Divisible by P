@@ -1,0 +1,34 @@
+/*
+ * 解題思路：先求總和對 p 的餘數 r，若 r 為零不需刪除。掃描前綴和取模，從雜湊表查找所需的互補餘數 (current-r+p)%p，更新最短刪除長度；每次覆寫該餘數的最新索引。
+ *
+ * 時間複雜度：O(n) 平均
+ * 空間複雜度：O(min(n,p))
+ * 分析補充：n 為元素數，p 為模數；不允許刪除整個陣列。雜湊操作採平均時間。
+ */
+
+class Solution {
+public:
+    int minSubarray(vector<int>& nums, int p) {
+        long long sum = 0;
+        int n = nums.size();
+        for (int i = 0; i < n; i++){
+            sum += nums[i];
+        }
+        sum %= p;
+        if (sum == 0)   return 0;
+
+        int current = 0;
+        int ans = n;
+        unordered_map<int, int> prefix;
+        prefix[0] = -1;
+        for (int i = 0; i < n; i++){
+            current = (current + nums[i]) % p;
+            int needed = (current - sum + p) % p;
+            if (prefix.find(needed) != prefix.end()){
+                ans = min(ans, i - prefix[needed]);
+            }
+            prefix[current] = i;
+        }
+        return ans == n ? -1 : ans;
+    }
+};

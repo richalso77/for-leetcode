@@ -1,0 +1,40 @@
+/*
+ * 解題思路：維護目前視窗的兩種水果 a、b，以及尾端連續 b 的數量 bSize。遇到第三種水果時，只有尾端 b 能留在新視窗，因此將長度重設為 bSize+1；持續更新最長視窗。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(1)
+ * 分析補充：n 為水果數；不需要雜湊表。
+ */
+
+int totalFruit(int* fruits, int fruitsSize){
+    if (fruitsSize < 3) return fruitsSize;
+    int ans = 2;
+    int ansCom = 2;
+    int a = fruits[0], b = fruits[1];
+    int bSize;
+    int i;
+    if (a == b) bSize = 2;
+    else    bSize = 1;
+    for (i=2; i<fruitsSize; i++){
+        if (b == fruits[i]){
+            bSize++;
+            ansCom++;
+        }
+        else{
+            if (a == fruits[i]){
+                bSize = 1;
+                ansCom++;
+                a = b;
+                b = fruits[i];
+            }
+            else{
+                if (ans < ansCom)   ans = ansCom;
+                ansCom = bSize + 1;
+                bSize = 1;
+                a = b;
+                b = fruits[i];
+            }
+        }
+    }
+    return (ans < ansCom) ? ansCom : ans;
+}

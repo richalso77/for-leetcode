@@ -1,0 +1,24 @@
+/*
+ * 解題思路：以堆疊保存尚未消除的字元，當目前字元與棧頂形成 AB 或 CD 時彈出棧頂，否則將字元推入；使用哨兵避免空棧，答案為棧長減一。
+ *
+ * 時間複雜度：O(n)
+ * 空間複雜度：O(n)
+ * 分析補充：n 為字串長度；最壞沒有任何可消除組合。
+ */
+
+class Solution {
+public:
+    int minLength(string s) {
+        stack<char> finished;
+        finished.push('0'); //讓finished不為空
+        for(char & c : s){
+            if ((c == 'B' && finished.top() == 'A') || (c == 'D' && finished.top() == 'C')){
+                finished.pop();
+            }
+            else{
+                finished.push(c);
+            }
+        }
+        return finished.size() - 1;
+    }
+};
